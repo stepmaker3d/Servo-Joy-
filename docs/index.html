@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111418">
+<title>ServoJoy — Instalar o app</title>
+<meta name="description" content="Baixe e instale o app ServoJoy para Android: joystick Bluetooth para o controle de 2 servos com ESP32.">
+<!-- ServoJoy — página de instalação v1.0 -->
+<style>
+:root{
+  --bg:#111418; --card:#1c2128; --card2:#161b22; --line:#2d333b;
+  --txt:#e6edf3; --mut:#8b949e; --acc:#2f81f7; --acc2:#1f6feb;
+  --ok:#3fb950; --warn:#d29922;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+a{color:var(--acc)}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;align-items:center;gap:16px;margin:8px 0 20px}
+header svg{flex:none;width:72px;height:72px;border-radius:18px}
+h1{font-size:30px;margin:0;line-height:1.1}
+.sub{color:var(--mut);margin:4px 0 0;font-size:15px}
+h2{font-size:19px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:18px;
+  padding:16px;border-radius:12px;border:0}
+.btn:hover{background:var(--acc2)}
+.btn svg{width:22px;height:22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;color:var(--mut);font-size:14px;margin-top:12px}
+.meta b{color:var(--txt);font-weight:600}
+.all{display:block;text-align:center;margin-top:8px;font-size:14px}
+.aviso{display:none;background:#2b2111;border-color:#5a4512}
+.aviso.on{display:block}
+.qrbox{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+#qr{background:#fff;padding:10px;border-radius:10px;line-height:0}
+#qr img,#qr canvas{display:block}
+ul.req{margin:0;padding-left:20px}
+ul.req li{margin:4px 0}
+ol.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+ol.passos li{position:relative;padding:0 0 18px 48px;counter-increment:p}
+ol.passos li:last-child{padding-bottom:0}
+ol.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;
+  border-radius:50%;background:var(--card2);border:1px solid var(--acc);color:var(--acc);
+  display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.passos b{display:block;margin-bottom:2px}
+ol.passos span{color:var(--mut)}
+.dica{font-size:14px;color:var(--mut);border-left:3px solid var(--warn);padding:6px 0 6px 12px;margin-top:14px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-of-type{border-top:0;padding-top:0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mut);margin:8px 0 0}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg viewBox="0 0 108 108" aria-hidden="true">
+      <rect width="108" height="108" fill="#111418"/>
+      <circle cx="54" cy="54" r="26" fill="#1c2128" stroke="#2f81f7" stroke-width="4"/>
+      <path d="M30 54H78M54 30V78" stroke="#3d4651" stroke-width="2"/>
+      <circle cx="62" cy="46" r="11" fill="#fff"/>
+    </svg>
+    <div>
+      <h1>ServoJoy</h1>
+      <p class="sub">Joystick no celular para controlar os 2 servos do projeto pelo Bluetooth.</p>
+    </div>
+  </header>
+
+  <!-- Aviso para quem abriu no computador ou no iPhone -->
+  <section class="card aviso" id="aviso">
+    <h2>Abra esta página no celular Android</h2>
+    <div class="qrbox">
+      <div id="qr" aria-label="QR code com o endereço desta página"></div>
+      <p style="margin:0;flex:1;min-width:200px;color:var(--mut)">
+        O ServoJoy é um aplicativo para <b style="color:var(--txt)">Android</b>.
+        Aponte a câmera do celular para o código ao lado para abrir esta página nele
+        e baixar o app direto por lá.
+      </p>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="card">
+    <a class="btn" id="baixar" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+      <span id="baixarTxt">Baixar o app ServoJoy</span>
+    </a>
+    <div class="meta">
+      <span>Versão <b id="versao">…</b></span>
+      <span>Tamanho <b id="tamanho">…</b></span>
+      <span>Publicado em <b id="data">…</b></span>
+    </div>
+    <a class="all" id="todas" href="#">Ver todas as versões</a>
+  </section>
+
+  <!-- Requisitos -->
+  <section class="card">
+    <h2>Antes de instalar</h2>
+    <ul class="req">
+      <li>Celular <b>Android 8.0</b> ou mais novo.</li>
+      <li><b>Bluetooth</b> ligado.</li>
+      <li>ESP32 com o firmware <b>servo_joystick_ble v2.1</b> (ou v1.3 em diante) ligado e perto do celular.</li>
+    </ul>
+  </section>
+
+  <!-- Passo a passo -->
+  <section class="card">
+    <h2>Como instalar</h2>
+    <ol class="passos">
+      <li><b>Baixe o arquivo</b><span>Toque no botão azul acima. O Android pode avisar que o arquivo "pode ser prejudicial": toque em <b style="display:inline;color:var(--txt)">Baixar mesmo assim</b>.</span></li>
+      <li><b>Abra o arquivo baixado</b><span>Pela notificação do download ou pela pasta <i>Downloads</i>.</span></li>
+      <li><b>Permita a instalação</b><span>Se aparecer "instalação de apps desconhecidos bloqueada", toque em <i>Configurações</i>, ative <i>Permitir desta fonte</i> e volte.</span></li>
+      <li><b>Instale</b><span>Toque em <i>Instalar</i>. Se o Play Protect avisar que o app não é conhecido, toque em <i>Mais detalhes → Instalar mesmo assim</i>. Isso acontece com todo app que não vem da Play Store.</span></li>
+      <li><b>Conecte ao ESP32</b><span>Abra o ServoJoy, toque em <i>Conectar</i>, permita o acesso a <i>Dispositivos próximos</i> e escolha <i>ServoJoy</i> na lista. O ponto fica verde quando conecta.</span></li>
+    </ol>
+    <p class="dica">Para atualizar, é só baixar a versão nova por esta página e instalar por cima. Não precisa desinstalar, e as configurações continuam salvas no ESP32.</p>
+  </section>
+
+  <!-- Problemas comuns -->
+  <section class="card">
+    <h2>Problemas comuns</h2>
+    <details>
+      <summary>O ServoJoy não aparece na lista</summary>
+      <p>Confira se o ESP32 está ligado e com o firmware gravado. Ligue o Bluetooth e também a <b>Localização</b> do celular (alguns Androids exigem para procurar dispositivos). Ele não aparece na tela de Bluetooth do Android: a conexão é feita só pelo botão <i>Conectar</i> do app.</p>
+    </details>
+    <details>
+      <summary>"Aplicativo não instalado"</summary>
+      <p>Normalmente é uma versão antiga instalada com outra assinatura. Desinstale o ServoJoy do celular e instale de novo por esta página.</p>
+    </details>
+    <details>
+      <summary>O arquivo baixa, mas não abre</summary>
+      <p>Abra pelo app <i>Arquivos</i> (ou <i>Meus arquivos</i>) na pasta <i>Downloads</i> e toque no arquivo <i>ServoJoy_v….apk</i>.</p>
+    </details>
+    <details>
+      <summary>Conecta, mas os servos não mexem</summary>
+      <p>Confira a chave <i>Bloquear botões físicos</i> e se os servos estão alimentados pela fonte/power bank com o GND ligado ao GND do ESP32.</p>
+    </details>
+  </section>
+
+  <footer>Projeto ServoJoy · ESP32 + 2 servos MG996R · página de instalação v1.0</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ===== CONFIGURAÇÃO: usuário/repositório do GitHub onde ficam os Releases ===== */
+var REPO = "stepmaker3d/Servo-Joy-";
+/* ============================================================================= */
+
+var paginaReleases = "https://github.com/" + REPO + "/releases/latest";
+var btn = document.getElementById("baixar");
+btn.href = paginaReleases;
+document.getElementById("todas").href = "https://github.com/" + REPO + "/releases";
+
+function mostrar(id, txt) { document.getElementById(id).textContent = txt; }
+
+// Busca o APK do último Release
+fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function (rel) {
+    var apk = (rel.assets || []).find(function (a) { return /\.apk$/i.test(a.name); });
+    var versao = (rel.tag_name || "").replace(/^v/i, "");
+    mostrar("versao", versao || "—");
+    if (rel.published_at) mostrar("data", new Date(rel.published_at).toLocaleDateString("pt-BR"));
+    if (apk) {
+      btn.href = apk.browser_download_url;
+      mostrar("tamanho", (apk.size / 1048576).toFixed(1).replace(".", ",") + " MB");
+      mostrar("baixarTxt", "Baixar ServoJoy " + (versao ? "v" + versao : ""));
+    } else {
+      mostrar("tamanho", "—");
+    }
+  })
+  .catch(function () {
+    // Sem acesso à API: o botão leva à página do último Release
+    mostrar("versao", "mais recente"); mostrar("tamanho", "—"); mostrar("data", "—");
+  });
+
+// Fora do Android: aviso + QR code desta página
+if (!/Android/i.test(navigator.userAgent)) {
+  document.getElementById("aviso").classList.add("on");
+  try {
+    new QRCode(document.getElementById("qr"), { text: location.href, width: 148, height: 148 });
+  } catch (e) { document.getElementById("qr").style.display = "none"; }
+}
+</script>
+</body>
+</html>
